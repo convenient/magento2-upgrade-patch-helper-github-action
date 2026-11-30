@@ -42,9 +42,9 @@ run() {
     fi
 
     echo "Getting versions and packages for the current branch"
-    jq -r '.packages[] | select(.type == "magento2-library" or .type == "magento2-module" or .type == "magento2-theme") | "\(.name)@\(.version)"' composer.lock          | sort > packages-current.list
+    jq -r '.packages[] | select(.type == "magento2-library" or .type == "magento2-module" or .type == "magento2-theme" or .type == "magento2-component") | "\(.name)@\(.version)"' composer.lock          | sort > packages-current.list
     echo "Getting versions and packages for the target branch"
-    jq -r '.packages[] | select(.type == "magento2-library" or .type == "magento2-module" or .type == "magento2-theme") | "\(.name)@\(.version)"' composer.lock.original | sort > packages-original.list
+    jq -r '.packages[] | select(.type == "magento2-library" or .type == "magento2-module" or .type == "magento2-theme" or .type == "magento2-component") | "\(.name)@\(.version)"' composer.lock.original | sort > packages-original.list
 
     if ! grep -q 'magento/framework' "./packages-current.list"; then
         echo "packages-current.list does not contain magento"
